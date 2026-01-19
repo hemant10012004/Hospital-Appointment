@@ -30,7 +30,9 @@ def create_tables(conn):
             name TEXT NOT NULL,
             age INTEGER NOT NULL,
             gender TEXT NOT NULL,
-            contact TEXT NOT NULL UNIQUE
+            contact TEXT NOT NULL,
+            email TEXT UNIQUE,
+            password TEXT
         );
         """,
         """

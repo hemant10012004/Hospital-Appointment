@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dashboard - Hospital Appointment System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8f9fa;
+        }
+
+        .form-box {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logout {
+            color: red;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Hello, {{ user_name }}</h1>
+            <a href="/logout" class="logout">Logout</a>
+        </div>
+
+        <h2>My Appointments</h2>
+        {% if appointments %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Doctor</th>
+                    <th>Specialization</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in appointments %}
+                <tr>
+                    <td>{{ app[0] }}</td>
+                    <td>{{ app[2] }}</td>
+                    <td>{{ app[3] }}</td>
+                    <td>{{ app[1] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No appointments found.</p>
+        {% endif %}
+
+        <h2>Book an Appointment</h2>
+        <div class="form-box">
+            <form action="/book" method="post">
+                <label>Select Doctor:</label>
+                <select name="doctor_id" required style="padding: 5px; margin-right: 10px;">
+                    {% for doctor in doctors %}
+                    <option value="{{ doctor[0] }}">{{ doctor[1] }} ({{ doctor[2] }})</option>
+                    {% endfor %}
+                </select>
+
+                <label>Date:</label>
+                <input type="date" name="date" required style="padding: 5px; margin-right: 10px;">
+
+                <label>Reason:</label>
+                <input type="text" name="reason" placeholder="e.g. Checkup" required
+                    style="padding: 5px; margin-right: 10px;">
+
+                <button type="submit"
+                    style="padding: 6px 15px; background: #007bff; color: white; border: none; cursor: pointer;">Book
+                    Now</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
